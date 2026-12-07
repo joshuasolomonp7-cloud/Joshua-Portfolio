@@ -47,8 +47,8 @@ export const AcademicAndSkills: React.FC = () => {
                     className="absolute left-0 top-1 bottom-1 w-[2px] bg-[#CCFF00] scale-y-0 opacity-0 group-hover:scale-y-100 group-hover:opacity-100 transition-all duration-200"
                   />
 
-                  {/* 56px -> 64px Dark-Surface Institution Logo Badge with Horizontal Clip-Path Wipe */}
-                  <div className="w-14 h-14 md:w-16 md:h-16 bg-[#121212] border border-[#262626] group-hover:border-[#CCFF00] p-2 shrink-0 transition-colors duration-200">
+                  {/* 56px -> 64px Clean White Institution Logo Badge with Horizontal Clip-Path Wipe */}
+                  <div className="w-14 h-14 md:w-16 md:h-16 bg-white p-1.5 border border-[#262626] group-hover:border-[#CCFF00] shrink-0 transition-colors duration-200">
                     <ClipWipe delayMs={idx * 90} className="w-full h-full">
                       <img
                         src={INSTITUTION_LOGOS[item.index]}

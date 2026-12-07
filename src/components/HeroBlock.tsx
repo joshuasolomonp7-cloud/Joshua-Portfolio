@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
-import profileImage from '../../profile.jpeg';
+import profileImg from '../../profile.jpeg';
 import { SOCIAL_LINKS } from '../data/portfolioData';
 import { MaskedText } from './MaskedText';
 import { ClipWipe } from './ClipWipe';
@@ -141,7 +141,7 @@ export const HeroBlock: React.FC<HeroBlockProps> = ({ portraitRef, revealed }) =
 
             <ClipWipe active={revealed} delayMs={60}>
               <img
-                src={profileImage}
+                src={profileImg}
                 alt="Joshua S — B.Tech Cybersecurity undergraduate portrait"
                 className="w-full aspect-[4/5] object-cover object-top grayscale contrast-110 group-hover:grayscale-0 group-hover:contrast-100 transition-all duration-500 ease-out block"
               />
