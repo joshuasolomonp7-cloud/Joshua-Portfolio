@@ -68,7 +68,7 @@ export const CONTACT_INFO = {
   name: 'Joshua S',
   email: 'joshuasolomonp.7@gmail.com',
   location: 'COIMBATORE / MADURAI, IN',
-  github: 'https://github.com/joshuasolomon7-cloud',
+  github: 'https://github.com/joshuasolomonp7-cloud',
   linkedin: 'https://www.linkedin.com/in/joshua-s-a1ab37375',
 };
 
@@ -76,7 +76,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     label: 'GitHub',
     href: CONTACT_INFO.github,
-    handle: 'joshuasolomon7-cloud',
+    handle: 'joshuasolomonp7-cloud',
   },
   {
     label: 'LinkedIn',
@@ -196,6 +196,7 @@ export const ADDITIONAL_PROJECTS: ProjectSpec[] = [
       'Eliminated silent C2/tracker DNS resolution for unmanaged smart devices via local sinkhole rules.',
       'Documented full hardware/network architecture and failure-mode telemetry pipeline.',
     ],
+    repoUrl: 'https://github.com/joshuasolomonp7-cloud/NetShield-IoT',
   },
   {
     id: 'local-ai-assistant',
