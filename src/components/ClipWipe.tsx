@@ -48,8 +48,8 @@ export const ClipWipe: React.FC<ClipWipeProps> = ({
         }
       },
       {
-        threshold: 0.15,
-        rootMargin: '0px 0px -20px 0px',
+        threshold: 0.01,
+        rootMargin: '0px',
       }
     );
 

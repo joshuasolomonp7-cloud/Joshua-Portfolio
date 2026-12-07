@@ -1,7 +1,3 @@
-import karunyaLogo from '../../karunya-logo.jpg';
-import jainLogo from '../../jain-logo.jpg';
-import vallabaLogo from '../../vallaba-logo.jpg';
-
 export interface SocialLink {
   label: string;
   href: string;
@@ -40,7 +36,6 @@ export interface AcademicMilestone {
   location: string;
   focus: string;
   statusTag: string;
-  logo: string;
   logoAlt: string;
 }
 
@@ -240,7 +235,6 @@ export const ACADEMIC_TIMELINE: AcademicMilestone[] = [
     location: 'Coimbatore, Tamil Nadu',
     focus: 'Core systems programming in C, discrete mathematics, computer organization, and foundational networking.',
     statusTag: 'YEAR 1 // ACTIVE',
-    logo: karunyaLogo,
     logoAlt: 'Karunya Institute of Technology and Sciences emblem',
   },
   {
@@ -251,7 +245,6 @@ export const ACADEMIC_TIMELINE: AcademicMilestone[] = [
     location: 'Madurai, Tamil Nadu',
     focus: 'Computer Science, Mathematics, and Physics foundations leading to undergraduate security engineering.',
     statusTag: 'COMPLETED',
-    logo: jainLogo,
     logoAlt: 'Jain Vidyalaya emblem',
   },
   {
@@ -262,7 +255,6 @@ export const ACADEMIC_TIMELINE: AcademicMilestone[] = [
     location: 'Madurai, Tamil Nadu',
     focus: 'General sciences, analytical problem-solving, and early programming exploration.',
     statusTag: 'COMPLETED',
-    logo: vallabaLogo,
     logoAlt: 'Vallaba Vidyalaya emblem',
   },
 ];

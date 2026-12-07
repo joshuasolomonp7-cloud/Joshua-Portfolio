@@ -1,4 +1,7 @@
 import React from 'react';
+import karunyaLogo from '../../karunya-logo.jpg';
+import jainLogo from '../../jain-logo.jpg';
+import vallabaLogo from '../../vallaba-logo.jpg';
 import {
   ACADEMIC_TIMELINE,
   CERTIFICATIONS,
@@ -7,6 +10,12 @@ import {
 import { Reveal } from './Reveal';
 import { MaskedText } from './MaskedText';
 import { ClipWipe } from './ClipWipe';
+
+const INSTITUTION_LOGOS: Record<string, string> = {
+  '01': karunyaLogo,
+  '02': jainLogo,
+  '03': vallabaLogo,
+};
 
 export const AcademicAndSkills: React.FC = () => {
   return (
@@ -38,13 +47,13 @@ export const AcademicAndSkills: React.FC = () => {
                     className="absolute left-0 top-1 bottom-1 w-[2px] bg-[#CCFF00] scale-y-0 opacity-0 group-hover:scale-y-100 group-hover:opacity-100 transition-all duration-200"
                   />
 
-                  {/* 56px -> 64px Monochrome Institution Logo Badge with Horizontal Clip-Path Wipe */}
-                  <div className="w-14 h-14 md:w-16 md:h-16 bg-[#111111] border border-[#262626] group-hover:border-[#CCFF00]/60 p-1.5 shrink-0 transition-colors duration-200">
+                  {/* 56px -> 64px Light-Surface Institution Logo Badge with Horizontal Clip-Path Wipe */}
+                  <div className="w-14 h-14 md:w-16 md:h-16 bg-[#F4F4F0] border border-[#262626] group-hover:border-[#CCFF00] p-1.5 shrink-0 transition-colors duration-200">
                     <ClipWipe delayMs={idx * 90} className="w-full h-full">
                       <img
-                        src={item.logo}
+                        src={INSTITUTION_LOGOS[item.index]}
                         alt={item.logoAlt}
-                        className="w-full h-full object-contain grayscale brightness-110 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-300"
+                        className="w-full h-full object-contain"
                       />
                     </ClipWipe>
                   </div>
