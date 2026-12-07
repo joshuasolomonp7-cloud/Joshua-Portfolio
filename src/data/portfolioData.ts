@@ -67,7 +67,7 @@ export const CONTACT_INFO = {
   email: 'joshuasolomonp.7@gmail.com',
   location: 'COIMBATORE / MADURAI, IN',
   github: 'https://github.com/joshuasolomon7-cloud',
-  linkedin: 'https://www.linkedin.com/in/joshua-s-cybersecurity',
+  linkedin: 'https://www.linkedin.com/in/joshua-s-a1ab37375',
 };
 
 export const SOCIAL_LINKS: SocialLink[] = [
@@ -79,7 +79,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     label: 'LinkedIn',
     href: CONTACT_INFO.linkedin,
-    handle: 'in/joshua-s-cybersecurity',
+    handle: 'in/joshua-s-a1ab37375',
   },
   {
     label: 'Email',

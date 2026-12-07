@@ -72,7 +72,7 @@ export const CyHubShowcase: React.FC = () => {
         <a
           href={CONTACT_INFO.github}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="inline-flex items-center gap-1 text-xs font-mono uppercase tracking-[0.08em] text-[#8A8A8A] hover:text-[#CCFF00] transition-colors"
         >
           <span>GITHUB REPO</span>
@@ -159,7 +159,7 @@ export const CyHubShowcase: React.FC = () => {
             <a
               href={CONTACT_INFO.github}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-[#F4F4F0] hover:text-[#CCFF00] transition-colors"
             >
               <span>View Source</span>

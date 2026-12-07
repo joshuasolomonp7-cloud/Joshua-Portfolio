@@ -100,7 +100,7 @@ export const FooterContact: React.FC = () => {
                   key={link.label}
                   href={link.href}
                   target={link.label === 'Email' ? undefined : '_blank'}
-                  rel={link.label === 'Email' ? undefined : 'noreferrer'}
+                  rel={link.label === 'Email' ? undefined : 'noopener noreferrer'}
                   className="group inline-flex items-center gap-1 text-sm text-[#8A8A8A] hover:text-[#CCFF00] transition-colors duration-200"
                 >
                   <span className="transition-transform duration-200 group-hover:translate-x-0.5">
