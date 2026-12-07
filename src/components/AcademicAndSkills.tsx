@@ -9,14 +9,7 @@ import {
 } from '../data/portfolioData';
 import { Reveal } from './Reveal';
 import { MaskedText } from './MaskedText';
-import { ClipWipe } from './ClipWipe';
 import { ScrambledText } from './ScrambledText';
-
-const INSTITUTION_LOGOS: Record<string, string> = {
-  '01': karunyaLogo,
-  '02': jainLogo,
-  '03': vallabaLogo,
-};
 
 export const AcademicAndSkills: React.FC = () => {
   return (
@@ -47,15 +40,19 @@ export const AcademicAndSkills: React.FC = () => {
                     className="absolute left-0 top-1 bottom-1 w-[2px] bg-[#CCFF00] scale-y-0 opacity-0 group-hover:scale-y-100 group-hover:opacity-100 transition-all duration-200"
                   />
 
-                  {/* 56px -> 64px Clean White Institution Logo Badge with Horizontal Clip-Path Wipe */}
+                  {/* 56px -> 64px Clean White Institution Logo Badge */}
                   <div className="w-14 h-14 md:w-16 md:h-16 bg-white p-1.5 border border-[#262626] group-hover:border-[#CCFF00] shrink-0 transition-colors duration-200">
-                    <ClipWipe delayMs={idx * 90} className="w-full h-full">
-                      <img
-                        src={INSTITUTION_LOGOS[item.index]}
-                        alt={item.logoAlt}
-                        className="w-full h-full object-contain"
-                      />
-                    </ClipWipe>
+                    <img
+                      src={
+                        item.index === '01'
+                          ? karunyaLogo
+                          : item.index === '02'
+                          ? jainLogo
+                          : vallabaLogo
+                      }
+                      alt={item.logoAlt}
+                      className="w-full h-full object-contain block"
+                    />
                   </div>
 
                   <div className="flex-1 space-y-1.5 transition-transform duration-200 group-hover:translate-x-1">
