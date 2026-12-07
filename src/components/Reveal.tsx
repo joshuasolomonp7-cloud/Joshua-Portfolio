@@ -4,9 +4,15 @@ interface RevealProps {
   children: React.ReactNode;
   className?: string;
   delayMs?: number;
+  durationMs?: number;
 }
 
-export const Reveal: React.FC<RevealProps> = ({ children, className = '', delayMs = 0 }) => {
+export const Reveal: React.FC<RevealProps> = ({
+  children,
+  className = '',
+  delayMs = 0,
+  durationMs = 450,
+}) => {
   const ref = useRef<HTMLDivElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -38,7 +44,7 @@ export const Reveal: React.FC<RevealProps> = ({ children, className = '', delayM
       },
       {
         threshold: 0.08,
-        rootMargin: '0px 0px -32px 0px',
+        rootMargin: '0px 0px -24px 0px',
       }
     );
 
@@ -52,8 +58,11 @@ export const Reveal: React.FC<RevealProps> = ({ children, className = '', delayM
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-all duration-500 ease-out will-change-[opacity,transform] ${
+      style={{
+        transitionDelay: `${delayMs}ms`,
+        transitionDuration: `${durationMs}ms`,
+      }}
+      className={`transition-all ease-out will-change-[opacity,transform] ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
       } ${className}`}
     >
@@ -61,4 +70,3 @@ export const Reveal: React.FC<RevealProps> = ({ children, className = '', delayM
     </div>
   );
 };
-

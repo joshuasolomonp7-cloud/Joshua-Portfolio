@@ -21,13 +21,17 @@ export function App() {
       <Preloader targetRef={portraitRef} onComplete={handleBootComplete} />
       <ScrollProgressBar />
       <TopIndexBar />
-      <div className="max-w-5xl mx-auto px-6 md:px-12">
-        <main>
+      <main>
+        <div className="max-w-5xl mx-auto px-6 md:px-12">
           <HeroBlock portraitRef={portraitRef} revealed={heroRevealed} />
-          <CyHubShowcase />
+        </div>
+        <CyHubShowcase />
+        <div className="max-w-5xl mx-auto px-6 md:px-12">
           <ProjectsIndex />
           <AcademicAndSkills />
-        </main>
+        </div>
+      </main>
+      <div className="max-w-5xl mx-auto px-6 md:px-12">
         <FooterContact />
       </div>
     </div>

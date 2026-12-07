@@ -1,0 +1,21 @@
+.scrambled-text {
+  margin: 0;
+  padding: 0;
+  position: relative;
+  user-select: text;
+}
+
+.scrambled-text__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.scrambled-text__char {
+  display: inline-block;
+  will-change: color;
+}
+
+.scrambled-text__space {
+  display: inline-block;
+  white-space: pre;
+}

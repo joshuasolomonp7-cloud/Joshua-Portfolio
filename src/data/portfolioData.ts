@@ -112,6 +112,44 @@ export const CYHUB_PILLARS: CyHubPillar[] = [
   },
 ];
 
+export const CYHUB_PROJECT_SPEC: ProjectSpec = {
+  id: 'cyhub',
+  index: '01',
+  title: 'CyHub',
+  category: 'INTERACTIVE CYBER LABS & ESCROW SECURITY MARKETPLACE',
+  status: 'FLAGSHIP SYSTEM',
+  summary:
+    'Two-sided cybersecurity learning platform, freelance specialist marketplace, and small-business security consulting application built with React 19, TypeScript, and Vite.',
+  architectureOverview:
+    'Bridges hands-on browser-based security defense labs for learners with milestone-gated escrow consulting workflows and DPDP Act 2023 readiness triage for Indian MSMEs.',
+  pipelineSteps: [
+    {
+      step: '01',
+      label: 'Phish Catcher Lab',
+      detail:
+        'Client-side RFC 822 email header forensics inspecting SPF/DKIM failures, lookalike typosquatting domains, and concealed executable attachments.',
+    },
+    {
+      step: '02',
+      label: 'SQLi Breach Sandbox',
+      detail:
+        'Interactive SQL query visualizer demonstrating tautology authentication bypasses and parameterized prepared statement remediation.',
+    },
+    {
+      step: '03',
+      label: 'Firewall Rule Builder & Escrow',
+      detail:
+        'Perimeter packet-filter hardening drills paired with an 85/15 specialist marketplace escrow workflow and MSME intake wizard.',
+    },
+  ],
+  stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Lucide Icons'],
+  outcomes: [
+    'Delivered three zero-backend browser cybersecurity simulations with SHA-256 credentialing.',
+    'Grounded marketplace pricing and MSME starter bundles in N=131 primary field survey findings.',
+    'Aligned triage templates with India DPDP Act 2023 and CERT-In 6-hour incident reporting readiness.',
+  ],
+};
+
 export const ADDITIONAL_PROJECTS: ProjectSpec[] = [
   {
     id: 'netshield-iot',

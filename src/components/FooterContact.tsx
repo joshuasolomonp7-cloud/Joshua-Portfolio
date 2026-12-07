@@ -3,6 +3,7 @@ import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { CONTACT_INFO, SOCIAL_LINKS } from '../data/portfolioData';
 import { Reveal } from './Reveal';
 import { MaskedText } from './MaskedText';
+import { ScrambledText } from './ScrambledText';
 
 function formatIstClock(date: Date): string {
   return new Intl.DateTimeFormat('en-GB', {
@@ -49,8 +50,10 @@ export const FooterContact: React.FC = () => {
       <Reveal>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end">
           <div className="lg:col-span-7 space-y-5">
-            <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#8A8A8A]">
-              06 — CONTACT
+            <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#8A8A8A] block">
+              <ScrambledText intro effect="scramble" scrambleColor="#CCFF00" duration={0.9}>
+                06 // CONTACT
+              </ScrambledText>
             </span>
             <MaskedText>
               <h2 className="text-4xl sm:text-6xl font-extrabold tracking-[-0.03em] leading-[1.02] text-[#F4F4F0]">

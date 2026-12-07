@@ -10,6 +10,7 @@ import {
 import { Reveal } from './Reveal';
 import { MaskedText } from './MaskedText';
 import { ClipWipe } from './ClipWipe';
+import { ScrambledText } from './ScrambledText';
 
 const INSTITUTION_LOGOS: Record<string, string> = {
   '01': karunyaLogo,
@@ -20,28 +21,27 @@ const INSTITUTION_LOGOS: Record<string, string> = {
 export const AcademicAndSkills: React.FC = () => {
   return (
     <>
-      {/* 03 — EDUCATION */}
+      {/* 03 — ACADEMIC TIMELINE */}
       <section id="academics" className="scroll-mt-20 py-20 md:py-28 border-b border-[#1F1F1F]">
-        <Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
-            {/* Sticky Section Index Header */}
-            <div className="md:col-span-4 md:sticky md:top-24 md:self-start">
-              <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#8A8A8A]">
-                03 — EDUCATION
-              </span>
-              <MaskedText className="mt-3">
-                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#F4F4F0]">
-                  Academic Timeline
-                </h2>
-              </MaskedText>
-            </div>
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
+          {/* Sticky Section Index Header */}
+          <div className="md:col-span-4 md:sticky md:top-24 md:self-start">
+            <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#8A8A8A] block">
+              <ScrambledText intro effect="scramble" scrambleColor="#CCFF00" duration={0.9}>
+                03 // ACADEMIC TIMELINE
+              </ScrambledText>
+            </span>
+            <MaskedText className="mt-3">
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#F4F4F0]">
+                Education
+              </h2>
+            </MaskedText>
+          </div>
 
-            <div className="md:col-span-8 space-y-10">
-              {ACADEMIC_TIMELINE.map((item, idx) => (
-                <article
-                  key={item.index}
-                  className="group relative flex items-center gap-4 sm:gap-6 pl-3 transition-transform duration-200"
-                >
+          <div className="md:col-span-8 space-y-10">
+            {ACADEMIC_TIMELINE.map((item, idx) => (
+              <Reveal key={item.index} durationMs={450} delayMs={idx * 90}>
+                <article className="group relative flex items-center gap-4 sm:gap-6 pl-3 transition-transform duration-200">
                   <span
                     aria-hidden="true"
                     className="absolute left-0 top-1 bottom-1 w-[2px] bg-[#CCFF00] scale-y-0 opacity-0 group-hover:scale-y-100 group-hover:opacity-100 transition-all duration-200"
@@ -71,37 +71,36 @@ export const AcademicAndSkills: React.FC = () => {
                     <p className="text-sm text-[#A3A3A3] leading-[1.7]">{item.focus}</p>
                   </div>
                 </article>
-              ))}
-            </div>
+              </Reveal>
+            ))}
           </div>
-        </Reveal>
+        </div>
       </section>
 
-      {/* 04 — CERTIFICATIONS & COURSEWORK */}
+      {/* 04 — CERTIFICATIONS */}
       <section
         id="certifications"
         className="scroll-mt-20 py-20 md:py-28 border-b border-[#1F1F1F]"
       >
-        <Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
-            {/* Sticky Section Index Header */}
-            <div className="md:col-span-4 md:sticky md:top-24 md:self-start">
-              <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#8A8A8A]">
-                04 — CERTIFICATIONS &amp; COURSEWORK
-              </span>
-              <MaskedText className="mt-3">
-                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#F4F4F0]">
-                  Completed Credentials
-                </h2>
-              </MaskedText>
-            </div>
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
+          {/* Sticky Section Index Header */}
+          <div className="md:col-span-4 md:sticky md:top-24 md:self-start">
+            <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#8A8A8A] block">
+              <ScrambledText intro effect="scramble" scrambleColor="#CCFF00" duration={0.9}>
+                04 // CERTIFICATIONS
+              </ScrambledText>
+            </span>
+            <MaskedText className="mt-3">
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#F4F4F0]">
+                Completed Credentials
+              </h2>
+            </MaskedText>
+          </div>
 
-            <div className="md:col-span-8 space-y-8">
-              {CERTIFICATIONS.map((cert) => (
-                <article
-                  key={cert.id}
-                  className="group relative pl-4 py-1"
-                >
+          <div className="md:col-span-8 space-y-8">
+            {CERTIFICATIONS.map((cert, idx) => (
+              <Reveal key={cert.id} durationMs={450} delayMs={idx * 100}>
+                <article className="group relative pl-4 py-1">
                   {/* Tactile Left #CCFF00 Indicator Bar */}
                   <span
                     aria-hidden="true"
@@ -123,20 +122,22 @@ export const AcademicAndSkills: React.FC = () => {
                     </p>
                   </div>
                 </article>
-              ))}
-            </div>
+              </Reveal>
+            ))}
           </div>
-        </Reveal>
+        </div>
       </section>
 
       {/* 05 — TECHNICAL SKILLS */}
       <section id="skills" className="scroll-mt-20 py-20 md:py-28 border-b border-[#1F1F1F]">
-        <Reveal>
+        <Reveal durationMs={450}>
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
             {/* Sticky Section Index Header */}
             <div className="md:col-span-4 md:sticky md:top-24 md:self-start">
-              <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#8A8A8A]">
-                05 — TECHNICAL FOUNDATIONS
+              <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#8A8A8A] block">
+                <ScrambledText intro effect="scramble" scrambleColor="#CCFF00" duration={0.9}>
+                  05 // TECHNICAL FOUNDATIONS
+                </ScrambledText>
               </span>
               <MaskedText className="mt-3">
                 <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#F4F4F0]">

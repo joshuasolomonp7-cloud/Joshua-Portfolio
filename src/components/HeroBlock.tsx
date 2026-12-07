@@ -4,6 +4,7 @@ import profileImage from '../../profile.jpeg';
 import { SOCIAL_LINKS } from '../data/portfolioData';
 import { MaskedText } from './MaskedText';
 import { ClipWipe } from './ClipWipe';
+import { ScrambledText } from './ScrambledText';
 import { scrollToSection } from '../utils/smoothScroll';
 
 interface HeroBlockProps {
@@ -15,7 +16,7 @@ export const HeroBlock: React.FC<HeroBlockProps> = ({ portraitRef, revealed }) =
   return (
     <section id="top" className="py-20 md:py-28 border-b border-[#1F1F1F]">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-        {/* Left Column: Staggered Masked Reveals */}
+        {/* Left Column: Staggered Masked & Scrambled Reveals */}
         <div className="lg:col-span-7 space-y-6">
           {/* Small #CCFF00 Status Badge */}
           <MaskedText active={revealed} delayMs={0}>
@@ -30,24 +31,44 @@ export const HeroBlock: React.FC<HeroBlockProps> = ({ portraitRef, revealed }) =
             </div>
           </MaskedText>
 
-          {/* Left-Aligned Display Headline in Off-White */}
-          <MaskedText active={revealed} delayMs={90}>
+          {/* Left-Aligned Display Headline with Kinetic ScrambledText */}
+          <MaskedText active={revealed} delayMs={80}>
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.08] text-[#F4F4F0]">
-              Joshua S — Cybersecurity Engineering &amp; Systems Builder.
+              <ScrambledText
+                intro
+                trigger={revealed}
+                clickBurst
+                effect="scramble"
+                scrambleColor="#CCFF00"
+                scrambleChars="01/.:"
+                duration={1.1}
+                radius={90}
+              >
+                Joshua S — Cybersecurity Engineering & Systems Builder.
+              </ScrambledText>
             </h1>
           </MaskedText>
 
-          {/* Concise 2-3 line Bio */}
-          <MaskedText active={revealed} delayMs={180}>
-            <p className="max-w-xl text-base sm:text-lg text-[#A3A3A3] leading-[1.7]">
-              First-year B.Tech Cybersecurity undergraduate building foundational depth in C,
-              Python, and computer networking theory, alongside interactive web security platforms
-              and ESP32 embedded hardware prototypes.
-            </p>
+          {/* Concise Bio with Kinetic ScrambledText */}
+          <MaskedText active={revealed} delayMs={160}>
+            <div className="max-w-xl text-base sm:text-lg text-[#A3A3A3] leading-[1.7]">
+              <ScrambledText
+                intro
+                trigger={revealed}
+                clickBurst
+                effect="scramble"
+                scrambleColor="#CCFF00"
+                scrambleChars="01/.:"
+                duration={1.1}
+                radius={90}
+              >
+                First-year B.Tech Cybersecurity undergraduate building foundational depth in C, Python, and computer networking theory, alongside interactive web security platforms and ESP32 embedded hardware prototypes.
+              </ScrambledText>
+            </div>
           </MaskedText>
 
           {/* Primary #CCFF00 CTA + Clean Text Links */}
-          <MaskedText active={revealed} delayMs={270}>
+          <MaskedText active={revealed} delayMs={250}>
             <div className="pt-4 flex flex-wrap items-center gap-x-7 gap-y-4">
               <a
                 href="#cyhub"
