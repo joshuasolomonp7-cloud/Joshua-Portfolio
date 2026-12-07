@@ -26,6 +26,8 @@ export interface ProjectSpec {
   }[];
   stack: string[];
   outcomes: string[];
+  liveUrl?: string;
+  repoUrl?: string;
 }
 
 export interface AcademicMilestone {
@@ -112,6 +114,11 @@ export const CYHUB_PILLARS: CyHubPillar[] = [
   },
 ];
 
+export const CYHUB_URLS = {
+  live: 'https://joshuasolomonp7-cloud.github.io/CyHub/',
+  repo: 'https://github.com/joshuasolomonp7-cloud/CyHub',
+};
+
 export const CYHUB_PROJECT_SPEC: ProjectSpec = {
   id: 'cyhub',
   index: '01',
@@ -148,6 +155,8 @@ export const CYHUB_PROJECT_SPEC: ProjectSpec = {
     'Grounded marketplace pricing and MSME starter bundles in N=131 primary field survey findings.',
     'Aligned triage templates with India DPDP Act 2023 and CERT-In 6-hour incident reporting readiness.',
   ],
+  liveUrl: CYHUB_URLS.live,
+  repoUrl: CYHUB_URLS.repo,
 };
 
 export const ADDITIONAL_PROJECTS: ProjectSpec[] = [

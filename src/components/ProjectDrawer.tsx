@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X } from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
 import type { ProjectSpec } from '../data/portfolioData';
 
 interface ProjectDrawerProps {
@@ -104,12 +104,39 @@ export const ProjectDrawer: React.FC<ProjectDrawerProps> = ({ project, onClose }
           </div>
         </div>
 
-        <div className="px-6 sm:px-10 py-6 border-t border-[#1F1F1F] flex items-center justify-between">
-          <span className="text-xs text-[#8A8A8A]">Joshua S — Engineering Dossier</span>
+        <div className="px-6 sm:px-10 py-6 border-t border-[#1F1F1F] flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-3">
+            {project.liveUrl ? (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#CCFF00] text-[#0A0A0A] font-mono text-xs font-bold uppercase hover:bg-[#F4F4F0] transition-colors"
+              >
+                <span>LIVE DEMO</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            ) : (
+              <span className="text-xs text-[#8A8A8A]">Joshua S — Engineering Dossier</span>
+            )}
+
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-[#262626] text-[#F4F4F0] font-mono text-xs uppercase hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors"
+              >
+                <span>GITHUB REPO</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            )}
+          </div>
+
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 bg-[#CCFF00] text-[#0A0A0A] text-xs font-semibold cursor-pointer hover:bg-[#F4F4F0] transition-colors"
+            className="px-5 py-2.5 border border-[#262626] text-[#F4F4F0] text-xs font-semibold cursor-pointer hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors"
           >
             Done
           </button>

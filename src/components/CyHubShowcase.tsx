@@ -1,9 +1,8 @@
 import React from 'react';
-import { ArrowDownRight, ArrowUpRight, ShieldAlert, ShieldCheck, Terminal } from 'lucide-react';
-import { CONTACT_INFO } from '../data/portfolioData';
+import { ArrowUpRight, ShieldAlert, ShieldCheck, Terminal } from 'lucide-react';
+import { CYHUB_URLS } from '../data/portfolioData';
 import { ScrollExpand } from './ScrollExpand';
 import { ScrambledText } from './ScrambledText';
-import { scrollToSection } from '../utils/smoothScroll';
 
 const CYHUB_MODULES = [
   {
@@ -70,7 +69,7 @@ export const CyHubShowcase: React.FC = () => {
           </ScrambledText>
         </h2>
         <a
-          href={CONTACT_INFO.github}
+          href={CYHUB_URLS.repo}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 text-xs font-mono uppercase tracking-[0.08em] text-[#8A8A8A] hover:text-[#CCFF00] transition-colors"
@@ -141,28 +140,29 @@ export const CyHubShowcase: React.FC = () => {
 
           {/* Sharp #CCFF00 CTA Row */}
           <div className="flex flex-wrap items-center gap-6">
-            <button
-              type="button"
-              onClick={() => scrollToSection('projects')}
-              className="group relative inline-flex items-center gap-2.5 bg-[#CCFF00] text-[#0A0A0A] px-6 py-3.5 text-sm font-semibold tracking-[-0.01em] hover:bg-[#F4F4F0] transition-colors duration-200 cursor-pointer"
+            <a
+              href={CYHUB_URLS.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative inline-flex items-center gap-2.5 bg-[#CCFF00] text-[#0A0A0A] px-6 py-3.5 text-sm font-semibold tracking-[-0.01em] hover:bg-[#F4F4F0] transition-colors duration-200"
             >
               <span
                 aria-hidden="true"
                 className="absolute left-0 top-0 bottom-0 w-1 bg-[#0A0A0A] scale-y-0 group-hover:scale-y-100 origin-bottom transition-transform duration-200"
               />
               <span className="inline-flex items-center gap-2.5 transition-transform duration-200 group-hover:translate-x-1">
-                <span>Inspect System Stack</span>
-                <ArrowDownRight className="w-4 h-4 shrink-0" strokeWidth={2.2} />
+                <span>LAUNCH CYHUB</span>
+                <ArrowUpRight className="w-4 h-4 shrink-0" strokeWidth={2.2} />
               </span>
-            </button>
+            </a>
 
             <a
-              href={CONTACT_INFO.github}
+              href={CYHUB_URLS.repo}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-[#F4F4F0] hover:text-[#CCFF00] transition-colors"
             >
-              <span>View Source</span>
+              <span>GITHUB REPO</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>

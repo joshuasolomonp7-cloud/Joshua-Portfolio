@@ -89,7 +89,19 @@ export const ProjectsIndex: React.FC = () => {
                 </div>
 
                 <h3 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#F4F4F0] group-hover:text-[#CCFF00] transition-colors duration-200">
-                  {card.subtitle}
+                  {card.spec.liveUrl ? (
+                    <a
+                      href={card.spec.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="hover:underline underline-offset-4 decoration-[#CCFF00]"
+                    >
+                      {card.subtitle}
+                    </a>
+                  ) : (
+                    card.subtitle
+                  )}
                 </h3>
 
                 <p className="text-sm sm:text-base text-[#A3A3A3] leading-[1.7]">
@@ -108,9 +120,37 @@ export const ProjectsIndex: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-[#8A8A8A] group-hover:text-[#CCFF00] transition-all duration-200 group-hover:translate-x-1 shrink-0">
-                <span>OPEN SPEC</span>
-                <ArrowUpRight className="w-4 h-4 shrink-0" strokeWidth={2} />
+              <div className="flex flex-col items-start md:items-end gap-3 shrink-0">
+                {card.spec.liveUrl && (
+                  <a
+                    href={card.spec.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-1.5 bg-[#CCFF00] text-[#0A0A0A] px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-[0.08em] hover:bg-[#F4F4F0] transition-colors"
+                  >
+                    <span>LIVE DEMO</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" strokeWidth={2.2} />
+                  </a>
+                )}
+
+                {card.spec.repoUrl && (
+                  <a
+                    href={card.spec.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-1.5 border border-[#262626] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#F4F4F0] hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors"
+                  >
+                    <span>GITHUB</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
+                  </a>
+                )}
+
+                <div className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-[#8A8A8A] group-hover:text-[#CCFF00] transition-all duration-200 group-hover:translate-x-1">
+                  <span>OPEN SPEC</span>
+                  <ArrowUpRight className="w-4 h-4 shrink-0" strokeWidth={2} />
+                </div>
               </div>
             </div>
           </ScrollStackItem>
